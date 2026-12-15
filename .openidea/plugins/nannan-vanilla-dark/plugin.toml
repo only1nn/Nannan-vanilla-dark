@@ -7,7 +7,7 @@ license = "MIT"
 engines.openidea = "^1.2"
 categories = ["themes"]
 icon = "icon.svg"
-change-notes = "1.0.0 首个开源版本：自研 100 个界面 token、119 个编辑器 token，覆盖语法高亮、Diff 与终端配色；import 路径类名与 extends 类名统一为类型色 #c9a26d。"
+change-notes = "1.0.0 首个开源版本：100 个界面 token、119 个编辑器 token，覆盖语法高亮、Diff 与终端配色；Java 的 import 路径类名与 extends 后的类名统一使用类型色 #c9a26d。"
 
 [[contributes.themes]]
 path = "themes/nannan-vanilla-dark.theme.json"

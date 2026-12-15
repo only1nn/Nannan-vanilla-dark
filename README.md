@@ -28,7 +28,7 @@
 
 ## 效果预览
 
-- `preview/route-a-preview.html` — 主题界面的整体渲染预览
+- `preview/theme-preview.html` — 主题界面的整体渲染预览
 - `preview/import-color-fix.html` — import 类名配色前后对比
 
 浏览器打开即可查看。

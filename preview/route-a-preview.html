@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Rider Melon Dark — OpenIDEA 路线 A 导入效果</title>
+<style>
+:root{
+  --bg-app:#3b3b3b; --bg-frame:#3b3b3b; --bg-island:#3b3b3b; --bg-elev:#3b3b3b;
+  --bg-popup:#3b3b3b; --bg-input:#303030; --bg-dialog:#3b3b3b; --bg-hover:#2d3f60;
+  --bg-selected:#354f85; --bg-selected-strong:#354f85; --bg-tree-selected:#354f85;
+  --bg-tree-selected-inactive:#4a4d51; --border:#2c2c2c; --border-strong:#242424;
+  --border-popup:#585858; --fg:#c0c0c6; --fg-emphasis:#c0c0c6; --fg-strong:#c0c0c6;
+  --fg-secondary:#9999a8; --fg-muted:#9999a8; --fg-subtle:#6a6a70; --fg-faint:#6a6a70;
+  --accent:#354f85; --fg-on-accent:#eeeeee; --link:#789adb; --link-hover:#5f94ff;
+  --bg-tooltip:#383838; --fg-tooltip:#c0c0c6; --border-tooltip:#585858;
+  --bg-button:#424447; --border-button:#242424; --bg-tab-selected:#323232;
+  --border-tab-selected:#4c679e; --border-tab-selected-inactive:#606469;
+  --bg-toolbar-hover:#424447; --bg-toolbar-pressed:#323232;
+  --scrollbar-thumb:#88889940; --scrollbar-thumb-hover:#888899;
+  --bg-search-match:#d4bc64; --fg-completion-match:#d4bc64;
+  /* scheme */
+  --bg-editor:#262626; --fg-editor:#d0d0d0; --bg-console:#262626;
+  --bg-current-line:#202424; --caret:#f0f0f0; --bg-editor-selection:#08335e;
+  --fg-line-number:#808080; --border-indent-guide:#404040;
+  --syn-keyword:#6c95eb; --syn-string:#66c3cc; --syn-number:#ed94c0;
+  --syn-comment:#909090; --syn-function:#c191ff; --syn-type:#c9a26d;
+  --syn-property:#85c46c; --syn-constant:#85c46c; --syn-annotation:#bbb529;
+  --syn-escape:#d688d4; --syn-punct:#bdbdbd; --syn-param:#adeb96; --syn-builtin:#f0f0f0;
+  --vcs-modified:#6897bb; --vcs-added:#629755; --gutter-modified:#293a5f;
+  --ansi-red:#ff5647; --ansi-green:#85c46c; --ansi-yellow:#d9b72b; --ansi-blue:#6c95eb;
+  --ansi-magenta:#d688d4; --ansi-cyan:#39cc9b; --ansi-bright-black:#666666;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1c1c1c;color:var(--fg);font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:13px;padding:22px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.head{width:100%;max-width:1080px;display:flex;justify-content:space-between;align-items:flex-end;color:#d7d7dc}
+.head h1{font-size:18px;font-weight:600}
+.head p{font-size:12px;color:#8b8b93;margin-top:4px}
+.badge{font-size:11px;padding:4px 10px;border-radius:10px;background:#354f85;color:#eee}
+.ide{width:100%;max-width:1080px;background:var(--bg-app);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 16px 40px #0008}
+.titlebar{height:34px;background:var(--bg-frame);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 12px;gap:10px;color:var(--fg-secondary);font-size:12px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.menu{display:flex;gap:16px;margin-left:8px}.menu span:hover{color:var(--fg)}
+.toolbar{height:40px;background:var(--bg-island);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 10px;gap:6px}
+.tbtn{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:var(--fg-secondary);font-size:14px}
+.tbtn:hover{background:var(--bg-toolbar-hover)}.tbtn.press{background:var(--bg-toolbar-pressed)}
+.sep{width:1px;height:18px;background:var(--border);margin:0 6px}
+.body{display:flex;height:430px}
+.tree{width:210px;background:var(--bg-island);border-right:1px solid var(--border);padding:8px 0;font-size:12px;flex-shrink:0}
+.tree-h{color:var(--fg-secondary);font-size:11px;letter-spacing:.5px;padding:4px 14px 8px}
+.node{padding:4px 12px 4px 16px;display:flex;align-items:center;gap:7px;color:var(--fg);white-space:nowrap}
+.node .ic{width:12px;text-align:center;color:#c9a26d;font-size:11px}
+.node.sel{background:var(--bg-tree-selected);color:#fff}
+.node.mod .fn{color:var(--vcs-modified)}.node.add .fn{color:var(--vcs-added)}
+.node.indent{padding-left:30px}.node.indent2{padding-left:44px}
+.editor{flex:1;background:var(--bg-editor);display:flex;flex-direction:column;min-width:0}
+.tabs{height:34px;background:var(--bg-island);border-bottom:1px solid var(--border);display:flex;align-items:stretch}
+.tab{padding:0 14px;display:flex;align-items:center;gap:8px;color:var(--fg-secondary);border-right:1px solid var(--border);font-size:12px}
+.tab.active{background:var(--bg-tab-selected);color:var(--fg-emphasis);border-top:2px solid var(--border-tab-selected)}
+.tab .x{color:var(--fg-subtle)}
+.code{flex:1;display:flex;font-family:"Cascadia Code",Consolas,monospace;font-size:12.5px;line-height:1.65;padding:10px 0;overflow:hidden;position:relative}
+.gutter{width:46px;text-align:right;padding-right:12px;color:var(--fg-line-number);user-select:none;flex-shrink:0}
+.gutter .cur{color:#c0c0c6}
+.src{white-space:pre;padding-right:20px}
+.kw{color:var(--syn-keyword)}.str{color:var(--syn-string)}.num{color:var(--syn-number)}
+.com{color:var(--syn-comment);font-style:italic}.fnc{color:var(--syn-function)}
+.typ{color:var(--syn-type)}.prop{color:var(--syn-property)}.anno{color:var(--syn-annotation)}
+.esc{color:var(--syn-escape)}.pun{color:var(--syn-punct)}.bui{color:var(--syn-builtin)}
+.caret{display:inline-block;width:2px;height:15px;background:var(--caret);vertical-align:-3px}
+.cline{background:var(--bg-current-line)}
+.popup{position:absolute;left:300px;top:250px;width:300px;background:var(--bg-popup);border:1px solid var(--border-popup);border-radius:6px;overflow:hidden;box-shadow:0 12px 30px #0009;z-index:5}
+.pop-h{color:var(--fg-subtle);font-size:11px;padding:6px 10px;border-bottom:1px solid var(--border)}
+.pop-row{padding:5px 10px;display:flex;justify-content:space-between;font-size:12px}
+.pop-row.sel{background:var(--bg-selected)}
+.match{color:var(--fg-completion-match);font-weight:600}
+.status{height:26px;background:var(--bg-island);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:11px;color:var(--fg-secondary)}
+.status .branch{color:var(--link)}
+.panels{width:100%;max-width:1080px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--bg-app);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.card h2{font-size:12px;color:var(--fg-secondary);padding:8px 12px;border-bottom:1px solid var(--border);font-weight:600}
+.term{background:var(--bg-console);padding:12px;font-family:Consolas,monospace;font-size:12px;line-height:1.7}
+.diff{background:var(--bg-editor);padding:8px 12px;font-family:Consolas,monospace;font-size:12px;line-height:1.7}
+.d-add{background:#29421f;color:#cfe8c0}.d-del{background:#424242;color:#d9b7b2}.d-mod{background:#3a3070}
+.swatches{padding:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sw{border-radius:5px;overflow:hidden;border:1px solid var(--border)}
+.sw i{display:block;height:26px}.sw span{display:block;font-size:9px;padding:3px 4px;color:var(--fg-secondary);background:var(--bg-input);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{max-width:1080px;width:100%;font-size:11px;color:#7a7a82;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="head">
+  <div><h1>Rider Melon Dark → OpenIDEA</h1><p>路线 A 导入结果 · 由 OpenIDEA 官方转换器 convertIntellijTheme() / convertIcls() 真实输出的 token 渲染</p></div>
+  <div class="badge">63 UI + 109 编辑器 token</div>
+</div>
+
+<div class="ide">
+  <div class="titlebar">
+    <div class="dots"><i style="background:#ff5647"></i><i style="background:#d9b72b"></i><i style="background:#85c46c"></i></div>
+    <div class="menu"><span>文件</span><span>编辑</span><span>视图</span><span>导航</span><span>代码</span><span>运行</span><span>工具</span><span>Git</span><span>帮助</span></div>
+    <div style="margin-left:auto">melon-dark-demo — RiderMelonDark.theme.json</div>
+  </div>
+  <div class="toolbar">
+    <div class="tbtn">▤</div><div class="tbtn">◫</div><div class="tbtn press">▦</div><div class="tbtn">⌕</div>
+    <div class="sep"></div>
+    <div class="tbtn">⟲</div><div class="tbtn press">⏵</div><div class="tbtn">⏸</div><div class="tbtn">⏹</div>
+    <div class="sep"></div>
+    <div class="tbtn" style="width:auto;padding:0 8px;font-size:12px">main ⌄</div>
+    <div style="margin-left:auto;color:var(--fg-secondary);font-size:11px">Search Everywhere ⇧⇧</div>
+  </div>
+  <div class="body">
+    <div class="tree">
+      <div class="tree-h">项目 · MELON-DARK-DEMO</div>
+      <div class="node">▾ src</div>
+      <div class="node" style="padding-left:30px">▾ main</div>
+      <div class="node" style="padding-left:44px">▾ java</div>
+      <div class="node" style="padding-left:58px;color:var(--vcs-modified)">✎ OrderService.java</div>
+      <div class="node" style="padding-left:58px;background:var(--bg-tree-selected);color:#fff">◆ ThemeConfig.java</div>
+      <div class="node" style="padding-left:58px;color:var(--vcs-added)">＋ MelonPalette.java</div>
+      <div class="node" style="padding-left:44px">▸ resources</div>
+      <div class="node" style="padding-left:30px">▸ test</div>
+      <div class="node">▾ .idea</div>
+      <div class="node" style="padding-left:30px">misc.xml</div>
+      <div class="node">pom.xml</div>
+    </div>
+    <div class="editor">
+      <div class="tabs">
+        <div class="tab">OrderService.java <span class="x">×</span></div>
+        <div class="tab active" style="background:var(--bg-tab-selected);color:var(--fg-emphasis);border-top:2px solid var(--border-tab-selected)">ThemeConfig.java <span class="x">×</span></div>
+        <div class="tab" style="background:var(--bg-tab-selected-inactive)">MelonPalette.java <span class="x">×</span></div>
+      </div>
+      <div style="position:relative;flex:1;background:var(--bg-editor);overflow:hidden">
+        <div class="code">
+          <div class="gutter" style="width:46px;flex-shrink:0;text-align:right;padding-right:10px;background:var(--bg-editor);color:var(--fg-line-number);line-height:20px">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14</div>
+          <div style="line-height:20px;white-space:pre;font-family:Consolas,monospace;color:var(--fg-editor)">
+<span style="color:var(--syn-comment);font-style:italic">// Melon Dark palette configuration</span>
+<span style="color:var(--syn-annotation)">@Configuration</span>
+<span style="color:var(--syn-keyword)">public class </span><span style="color:var(--syn-type)">ThemeConfig</span> {
+  <span style="color:var(--syn-keyword)">private static final</span> <span style="color:var(--syn-type)">String</span> <span style="color:var(--syn-constant)">ACCENT</span> <span class="pun">=</span> <span style="color:var(--syn-string)">"#354f85"</span><span class="pun">;</span>
+
+  <span style="color:var(--syn-annotation)">@Bean</span>
+  <span style="color:var(--syn-keyword)">public</span> <span style="color:var(--syn-type)">Palette</span> <span style="color:var(--syn-function)">buildPalette</span><span class="pun">(</span><span style="color:var(--syn-type)">String</span> <span style="color:var(--syn-param)">name</span><span class="pun">) {</span>
+    <span style="color:var(--syn-keyword)">return new</span> <span style="color:var(--syn-type)">Palette</span><span class="pun">.</span><span style="color:var(--syn-function)">Builder</span><span class="pun">()</span>
+      <span class="pun">.</span><span style="color:var(--syn-function)">accent</span><span class="pun">(</span><span style="color:var(--syn-constant)">ACCENT</span><span class="pun">)</span>
+      <span class="pun">.</span><span style="color:var(--syn-function)">count</span><span class="pun">(</span><span style="color:var(--syn-number)">109</span><span class="pun">)</span>
+      <span class="pun">.</span><span style="color:var(--syn-function)">build</span><span class="pun">();</span>
+  <span class="pun">}</span>
+<span class="pun">}</span>
+          </div>
+        </div>
+        <div class="completion" style="position:absolute;left:250px;top:150px;width:260px;background:var(--bg-popup);border:1px solid var(--border-popup);border-radius:6px;overflow:hidden;box-shadow:0 12px 30px #0009;font-family:'Segoe UI',sans-serif">
+          <div style="padding:5px 10px;color:var(--fg-subtle);font-size:11px;border-bottom:1px solid var(--border)">补全 · MelonPalette</div>
+          <div style="padding:4px 10px;font-size:12px;background:var(--bg-selected);color:#fff">buildPalette <span style="color:var(--fg-secondary);float:right">method</span></div>
+          <div style="padding:4px 10px;font-size:12px">buildColors <span style="color:var(--fg-secondary);float:right">method</span></div>
+          <div style="padding:4px 10px;font-size:12px">builder <span style="color:var(--fg-secondary);float:right">field</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="status">
+    <div><span class="branch"> main</span> &nbsp; ✓ 无变更 &nbsp; │ &nbsp; UTF-8 &nbsp; LF &nbsp; Java</div>
+    <div>行 7, 列 22 &nbsp; │ &nbsp; 空格: 2 &nbsp; │ &nbsp; Rider Melon Dark</div>
+  </div>
+</div>
+
+<div class="panels">
+  <div class="card">
+    <h2>终端 · ANSI 16 色（scheme.json）</h2>
+    <div class="term" style="font-family:Consolas,monospace;font-size:12px;line-height:1.9;padding:14px">
+      <span style="color:#85c46c">$</span> ls --color<br>
+      <span style="color:#6c95eb">src/</span> &nbsp;<span style="color:#39cc9b">main/</span> &nbsp;<span style="color:#d9b72b">pom.xml</span> &nbsp;<span style="color:#ff5647">ERROR.log</span><br>
+      <span style="color:#d688d4">config/</span> &nbsp;<span style="color:#666666">node_modules/</span> &nbsp;<span style="color:#bdbdbd">README.md</span><br>
+      <span style="color:#85c46c">✔</span> build success in <span style="color:#ed94c0">1.24s</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Diff 视图 · 条纹与行底色</h2>
+    <div style="font-family:Consolas,monospace;font-size:12px;padding:10px 0">
+      <div style="background:#29421f;color:#c0c0c6;padding:3px 12px">+ <span style="color:#85c46c">String</span> accent = <span style="color:#66c3cc">"#354f85"</span>;</div>
+      <div style="background:#424242;color:#c0c0c6;padding:3px 12px">- <span style="color:#bdbdbd">String</span> accent = <span style="color:#66c3cc">"#000000"</span>;</div>
+      <div style="background:#3a3070;color:#c0c0c6;padding:3px 12px">~ <span style="color:#c9a26d">int</span> tokenCount = <span style="color:#ed94c0">172</span>;</div>
+      <div style="color:#909090;padding:3px 12px;font-style:italic">  // 未变更上下文</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="max-width:1080px">
+  <h2>核心 token 色板（转换输出原值）</h2>
+  <div class="swatches">
+    <div class="sw"><i style="background:#3b3b3b"></i><span>--bg-app</span></div>
+    <div class="sw"><i style="background:#323232"></i><span>--bg-tab-selected</span></div>
+    <div class="sw"><i style="background:#262626"></i><span>--bg-editor</span></div>
+    <div class="sw"><i style="background:#303030"></i><span>--bg-input</span></div>
+    <div class="sw"><i style="background:#354f85"></i><span>--bg-selected</span></div>
+    <div class="sw"><i style="background:#354f85"></i><span>--accent</span></div>
+    <div class="sw"><i style="background:#c0c0c6"></i><span>--fg</span></div>
+    <div class="sw"><i style="background:#9999a8"></i><span>--fg-secondary</span></div>
+    <div class="sw"><i style="background:#789adb"></i><span>--link</span></div>
+    <div class="sw"><i style="background:#2c2c2c"></i><span>--border</span></div>
+    <div class="sw"><i style="background:#424447"></i><span>--bg-button</span></div>
+    <div class="sw"><i style="background:#4c679e"></i><span>--border-tab-sel</span></div>
+    <div class="sw"><i style="background:#6c95eb"></i><span>--syn-keyword</span></div>
+    <div class="sw"><i style="background:#66c3cc"></i><span>--syn-string</span></div>
+    <div class="sw"><i style="background:#c191ff"></i><span>--syn-function</span></div>
+    <div class="sw"><i style="background:#ed94c0"></i><span>--syn-number</span></div>
+  </div>
+</div>
+<div class="foot">
+  说明：这是路线 A「从 IntelliJ 主题导入」的真实 token 输出渲染预览，并非 OpenIDEA 运行时截图（本机未开启桌面控制，无法点击 GUI）。
+  灰色/回退细节（状态栏、导航栏、部分弹窗）会继承 OpenIDEA Islands 基础主题；这些在路线 B 的原生插件里手工补全。
+  对比度提示：--accent #354f85 上的白字约 5.1:1，达到 WCAG AA；选中态 #354f85 白字 5.1:1 通过。
+</div>
+<script>
+document.querySelector('.tab.active')
+</script>
+</body>
+</html>

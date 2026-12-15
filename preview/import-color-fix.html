@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>import 类名配色修正 — 前后对比</title>
+<style>
+body{background:#1c1c1c;color:#c0c0c6;font-family:"Segoe UI","Microsoft YaHei",sans-serif;padding:26px;display:flex;flex-direction:column;gap:20px;align-items:center}
+h1{font-size:17px;font-weight:600;color:#d7d7dc}
+.sub{font-size:12px;color:#8b8b93;margin-top:-12px;text-align:center;line-height:1.6}
+.row{width:100%;max-width:960px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:#262626;border:1px solid #2c2c2c;border-radius:8px;overflow:hidden}
+.box h2{font-size:12px;font-weight:600;padding:9px 14px;margin:0;border-bottom:1px solid #2c2c2c;color:#9999a8;background:#3b3b3b}
+.box.after h2{color:#c9a26d}
+code{display:block;padding:14px 16px;font-family:Consolas,"Cascadia Code",monospace;font-size:12.5px;line-height:1.75;white-space:pre}
+.kw{color:#6c95eb}.old-var{color:#bdbdbd}.new-var{color:#c9a26d}.type{color:#c9a26d}
+.note{max-width:960px;width:100%;font-size:12px;color:#9999a8;line-height:1.8;background:#3b3b3b;border-left:3px solid #354f85;padding:12px 16px;border-radius:4px}
+.note b{color:#c0c0c6;font-weight:600}
+</style>
+</head>
+<body>
+<h1>import 类名配色修正</h1>
+<div class="sub">OpenIDEA 把 import 路径里的标识符和局部变量都归到 <code style="font-family:Consolas">--syn-variable</code>，没有独立的「类引用」token。<br>本次把该 token 从 #bdbdbd 改为类型色 #c9a26d，与 <code style="font-family:Consolas">extends</code> 后的类名一致。</div>
+
+<div class="row">
+  <div class="box">
+    <h2>修改前 · --syn-variable = #bdbdbd</h2>
+    <code><span class="kw">package</span> <span class="old-var">com.deo.travel.module.ticket.controller.admin.intelTicket</span>;
+
+<span class="kw">import</span> <span class="old-var">com.deo.platform.framework.common.pojo.CommonResult</span>;
+<span class="kw">import</span> <span class="old-var">com.deo.travel.module.ticket.service.ticket.IntelTicketOrderSearchService</span>;
+
+<span class="kw">public class</span> <span class="type">OrderController</span> <span class="kw">extends</span> <span class="type">BaseController</span> {
+  <span class="old-var">CommonResult</span> <span class="old-var">result</span> = <span class="old-var">service</span>.<span class="kw">search</span>();
+}</code>
+  </div>
+  <div class="box after">
+    <h2>修改后 · --syn-variable = #c9a26d（类型色）</h2>
+    <code><span class="kw">package</span> <span class="new-var">com.deo.travel.module.ticket.controller.admin.intelTicket</span>;
+
+<span class="kw">import</span> <span class="new-var">com.deo.platform.framework.common.pojo.CommonResult</span>;
+<span class="kw">import</span> <span class="new-var">com.deo.travel.module.ticket.service.ticket.IntelTicketOrderSearchService</span>;
+
+<span class="kw">public class</span> <span class="type">OrderController</span> <span class="kw">extends</span> <span class="type">BaseController</span> {
+  <span class="new-var">CommonResult</span> <span class="new-var">result</span> = <span class="new-var">service</span>.<span class="kw">search</span>();
+}</code>
+  </div>
+</div>
+
+<div class="note">
+  <b>代价明确说清楚：</b>局部变量（<code style="font-family:Consolas">result</code>、<code style="font-family:Consolas">service</code>）也共用这个 token，会一起变成棕黄色 —— 这是按你选的「变量也变类型色」方案执行的。
+  字符串、数字、方法名、字段名不受影响。如果只想让 import 变化而变量名保持灰色，OpenIDEA 目前做不到：引擎没有 <code style="font-family:Consolas">--syn-class-reference</code> 这类独立 token，<code style="font-family:Consolas">convertIcls()</code> 也直接丢弃了原主题的 <code style="font-family:Consolas">DEFAULT_CLASS_REFERENCE</code>。
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+id = "nannan.vanilla-dark"
+name = "Nannan-vanilla-dark"
+version = "1.0.0"
+description = "Nannan-vanilla-dark 是一款 OpenIDEA 深色主题，从 JetBrains Rider Melon Dark 移植并精修，包含完整的界面配色、编辑器语法高亮、Diff 与终端 ANSI 配色。"
+authors = ["nn在发呆"]
+license = "MIT"
+engines.openidea = "^1.0"
+categories = ["themes"]
+icon = "icon.svg"
+change-notes = "1.0.0 首个开源版本：100 个界面 token、119 个编辑器 token；补齐转换器未覆盖的 token；import 路径类名与 extends 类名统一为类型色 #c9a26d。"
+
+[[contributes.themes]]
+path = "themes/nannan-vanilla-dark.theme.json"
+editor-scheme = "themes/nannan-vanilla-dark.scheme.json"

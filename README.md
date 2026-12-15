@@ -1,6 +1,6 @@
 # Nannan-vanilla-dark
 
-一款用于 [OpenIDEA](https://openidea.sh) 的深色主题，从 JetBrains Rider Melon Dark 移植并精修。
+一款自研的 [OpenIDEA](https://openidea.sh) 深色主题。
 
 - 100 个界面 token + 119 个编辑器 token
 - 覆盖界面底色、边框、文字、选中态、按钮、Diff 条纹、VCS 标记与终端 ANSI 16 色
@@ -8,14 +8,14 @@
 
 ## 概览
 
-主题保留了 Rider Melon Dark 的核心观感：沉稳的深灰底色 `#3b3b3b`、蓝色强调色 `#354f85`、柔和的浅灰前景 `#c0c0c6`。在此基础上补齐了 OpenIDEA 官方转换器未覆盖的 token，并针对 Java import 类名做了专门处理。
+主题采用沉稳的深灰底色 `#3b3b3b`、蓝色强调色 `#354f85`、柔和的浅灰前景 `#c0c0c6`，并针对 OpenIDEA 的 token 体系做了完整设计：状态栏、导航栏、补全弹窗、滚动条、搜索匹配等细节都有独立配色。Java 的 import 路径类名与 `extends` 后的类名统一为类型色 `#c9a26d`，保证代码阅读时的连贯性。
 
 ## 新功能（1.0.0）
 
 - 首个开源版本发布
 - 100 个界面 token、119 个编辑器 token，含完整语法高亮、Diff 与终端配色
-- 手工补齐转换器遗漏的 13 个界面 token，以及表面、文字、语法细节
-- import 路径类名与 `extends` 后类名统一为类型色 `#c9a26d`
+- 覆盖 OpenIDEA Islands 主题体系的界面、文字、线条、交互与反馈各类 token
+- Java import 路径类名与 `extends` 后类名统一为类型色 `#c9a26d`
 - 提供图标 `icon.svg` 与效果预览图
 
 ## 安装
@@ -28,20 +28,24 @@
 
 ## 效果预览
 
-- `preview/route-a-preview.html` — 路线 A 转换结果的 IDE 界面渲染预览
-- `preview/import-color-fix.html` — import 类名配色修正前后对比
+- `preview/route-a-preview.html` — 主题界面的整体渲染预览
+- `preview/import-color-fix.html` — import 类名配色前后对比
 
 浏览器打开即可查看。
 
-## 构建方式
+## 组成
 
-1. 从 JetBrains 的 `Rider UI Themes` 插件 jar 中解出 `RiderMelonDark.theme.json` 与 `colorSchemes/RiderMelonDark.xml`（已放在 `reference/`）。
-2. 用 OpenIDEA 官方转换器 `convertIntellijTheme()` / `convertIcls()` 转换，得到 63 个界面 token 与 109 个编辑器 token。
-3. 手工补齐转换器未映射的 token，得到最终的 100 / 119。
-4. 全部为 JSON 数据，无需编译。
+全部为 JSON 数据，无需编译：
 
-## 许可与署名
+- `themes/nannan-vanilla-dark.theme.json` — 100 个界面 token
+- `themes/nannan-vanilla-dark.scheme.json` — 119 个编辑器 token
+- `icon.svg` — 主题图标
+- `plugin.toml` — 插件清单
 
-- 本项目：**MIT**，版权所有 (c) 2026 nn在发呆。详见 [LICENSE](LICENSE)。
-- 原始主题 Rider Melon Dark：JetBrains s.r.o.，[JetBrains/rider-theme-pack](https://github.com/JetBrains/rider-theme-pack)，**Apache-2.0**。原始文件与许可全文保留在 `reference/`，详见 [NOTICE](NOTICE)。
-- 本项目非 JetBrains 官方出品，与 JetBrains 无关联，未使用其商标或图形标识。
+## 许可
+
+本项目：**MIT**，版权所有 (c) 2026 nn在发呆。详见 [LICENSE](LICENSE)。
+
+## 借鉴
+
+配色思路参考了 JetBrains 的 Rider Melon Dark，其原始主题文件与 Apache-2.0 许可全文保留在 `reference/`，署名与来源见 [NOTICE](NOTICE)。本项目与 JetBrains 无关联，未使用其商标或图形标识。

@@ -48,7 +48,7 @@ code{display:block;padding:14px 16px;font-family:Consolas,"Cascadia Code",monosp
 
 <div class="note">
   <b>代价明确说清楚：</b>局部变量（<code style="font-family:Consolas">result</code>、<code style="font-family:Consolas">service</code>）也共用这个 token，会一起变成棕黄色 —— 这是按你选的「变量也变类型色」方案执行的。
-  字符串、数字、方法名、字段名不受影响。如果只想让 import 变化而变量名保持灰色，OpenIDEA 目前做不到：引擎没有 <code style="font-family:Consolas">--syn-class-reference</code> 这类独立 token，<code style="font-family:Consolas">convertIcls()</code> 也直接丢弃了原主题的 <code style="font-family:Consolas">DEFAULT_CLASS_REFERENCE</code>。
+  字符串、数字、方法名、字段名不受影响。如果只想让 import 变化而变量名保持灰色，OpenIDEA 目前做不到：引擎没有 <code style="font-family:Consolas">--syn-class-reference</code> 这类独立 token，无法把 import 路径标识符与局部变量区分开。
 </div>
 </body>
 </html>

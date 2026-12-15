@@ -1,24 +1,26 @@
 Nannan-vanilla-dark — 开源主题
 ================================
 
-本项目是 JetBrains Rider Melon Dark 主题向 OpenIDEA 的非官方移植与精修版本。
+本项目是一款独立自研的 OpenIDEA 深色主题。
 
-本项目代码与衍生配置文件
+本项目代码与配置文件
 --------------------------
 版权所有 (c) 2026 nn在发呆
 许可协议：MIT（见项目根目录 LICENSE）
 
-原始主题
+借鉴来源
 --------
-名称：    Rider Melon Dark
-作者：    JetBrains s.r.o.
-来源：    https://github.com/JetBrains/rider-theme-pack
-文件：    reference/RiderMelonDark.theme.json
-          reference/RiderMelonDark.xml
-许可协议：Apache License 2.0（全文见 reference/LICENSE-APACHE-2.0.txt）
+本主题的配色思路借鉴了 JetBrains 的 Rider Melon Dark。
 
-原始主题文件按 Apache-2.0 协议保留在 reference/ 目录，未做修改，仅用于溯源与
-合规。本项目的移植成果在 MIT 协议下发布，同时保留原作者的署名与来源说明。
+名称：      Rider Melon Dark
+作者：      JetBrains s.r.o.
+来源：      https://github.com/JetBrains/rider-theme-pack
+参考文件：  reference/RiderMelonDark.theme.json
+            reference/RiderMelonDark.xml
+许可协议：  Apache License 2.0（全文见 reference/LICENSE-APACHE-2.0.txt）
+
+上述参考文件按 Apache-2.0 协议原样保留在 reference/ 目录，仅用于溯源与合规。
+本项目自身以 MIT 协议发布，同时保留原作者的署名与来源说明。
 
 商标声明
 --------

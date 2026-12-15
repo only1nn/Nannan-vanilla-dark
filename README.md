@@ -1,16 +1,30 @@
 # Nannan-vanilla-dark
 
-**A self-developed dark theme for [OpenIDEA](https://openidea.sh)** — complete UI palette, editor syntax highlighting, diff colors and a terminal ANSI palette.
+<div align="center">
+  <img src="icon.svg" alt="Nannan-vanilla-dark" width="128" height="128" />
+</div>
+<p align="center">
+  <a href="https://github.com/only1nn/Nannan-vanilla-dark">GitHub</a> ·
+  <a href="https://gitee.com/liu_houlin/Nannan-vanilla-dark">Gitee</a> ·
+  <a href="https://openidea.sh">OpenIDEA</a>
+</p>
+<p align="center">
+  English | <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-[Repository](https://gitee.com/liu_houlin/Nannan-vanilla-dark) · [Install](#installation) · [Previews](#previews) · [Manifest](plugin.toml) · [License](LICENSE) · [中文简介](#中文简介)
+A self-developed dark theme for [OpenIDEA](https://openidea.sh), with a complete UI palette, editor syntax highlighting, diff colors and a terminal ANSI palette.
 
-| | |
-|---|---|
-| **UI tokens** | 100 |
-| **Editor tokens** | 119 |
-| **Type** | Data-only plugin — no code, no wasm, no build step |
-| **License** | MIT |
-| **Version** | 1.0.0 |
+- 100 UI tokens + 119 editor tokens
+- Data-only plugin: no code, no wasm, no build step
+- MIT licensed
+
+- [Overview](#overview)
+- [Features](#features-100)
+- [Installation](#installation)
+- [Previews](#previews)
+- [Contents](#contents)
+- [License](#license)
+- [Credits](#credits)
 
 ## Overview
 
@@ -55,11 +69,3 @@ MIT. Copyright (c) 2026 nn在发呆. See [LICENSE](LICENSE).
 ## Credits
 
 The color direction draws on JetBrains' Rider Melon Dark. Its original theme files and the full Apache-2.0 license text are kept in `reference/`; attribution and source details are in [NOTICE](NOTICE). This project is not affiliated with JetBrains and uses no JetBrains trademarks or artwork.
-
----
-
-## 中文简介
-
-一款自研的 OpenIDEA 深色主题，含 100 个界面 token 与 119 个编辑器 token，覆盖语法高亮、Diff 与终端 ANSI 配色。MIT 开源。配色思路借鉴了 JetBrains Rider Melon Dark，原始文件与署名保留在 `reference/` 与 [NOTICE](NOTICE)。安装与使用步骤见上文英文部分。
-
-[返回顶部](#nannan-vanilla-dark)

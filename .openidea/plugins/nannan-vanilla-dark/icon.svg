@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Nannan vanilla dark theme icon">
+  <title>Nannan-vanilla-dark</title>
+  <desc>深色圆角底上，蓝色 N 字母与香草荚形弧线</desc>
+  <rect width="128" height="128" rx="28" fill="#2b2b2b"/>
+  <rect x="6" y="6" width="116" height="116" rx="23" fill="none" stroke="#354f85" stroke-width="3"/>
+  <path d="M34 92 V36 h9 l42 45 V36 h9 v56 h-9 L43 47 v45 z" fill="#c9a26d"/>
+  <path d="M18 100 C40 118 88 118 110 96" fill="none" stroke="#354f85" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="110" cy="96" r="6" fill="#789adb"/>
+  <circle cx="18" cy="100" r="5" fill="#789adb"/>
+</svg>

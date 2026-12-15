@@ -1,10 +1,16 @@
 # Nannan-vanilla-dark
 
-A self-developed dark theme for [OpenIDEA](https://openidea.sh), with a complete UI palette, editor syntax highlighting, diff colors and a terminal ANSI palette.
+**A self-developed dark theme for [OpenIDEA](https://openidea.sh)** — complete UI palette, editor syntax highlighting, diff colors and a terminal ANSI palette.
 
-- 100 UI tokens + 119 editor tokens
-- Data-only plugin: no code, no wasm, no build step
-- MIT licensed
+[Repository](https://gitee.com/liu_houlin/Nannan-vanilla-dark) · [Install](#installation) · [Previews](#previews) · [Manifest](plugin.toml) · [License](LICENSE) · [中文简介](#中文简介)
+
+| | |
+|---|---|
+| **UI tokens** | 100 |
+| **Editor tokens** | 119 |
+| **Type** | Data-only plugin — no code, no wasm, no build step |
+| **License** | MIT |
+| **Version** | 1.0.0 |
 
 ## Overview
 
@@ -28,19 +34,19 @@ If colors do not change, check whether a custom accent color or an explicit colo
 
 ## Previews
 
-- `preview/theme-preview.html` — rendered overview of the theme
-- `preview/import-color-fix.html` — before/after comparison of Java import colors
+Open these files in a browser to see the rendered result:
 
-Open them in a browser.
+- [preview/theme-preview.html](preview/theme-preview.html) — rendered overview of the theme
+- [preview/import-color-fix.html](preview/import-color-fix.html) — before/after comparison of Java import colors
 
 ## Contents
 
 Everything is JSON data; no compilation is needed.
 
-- `themes/nannan-vanilla-dark.theme.json` — 100 UI tokens
-- `themes/nannan-vanilla-dark.scheme.json` — 119 editor tokens
-- `icon.svg` — theme icon
-- `plugin.toml` — plugin manifest
+- [themes/nannan-vanilla-dark.theme.json](themes/nannan-vanilla-dark.theme.json) — 100 UI tokens
+- [themes/nannan-vanilla-dark.scheme.json](themes/nannan-vanilla-dark.scheme.json) — 119 editor tokens
+- [icon.svg](icon.svg) — theme icon
+- [plugin.toml](plugin.toml) — plugin manifest
 
 ## License
 
@@ -55,3 +61,5 @@ The color direction draws on JetBrains' Rider Melon Dark. Its original theme fil
 ## 中文简介
 
 一款自研的 OpenIDEA 深色主题，含 100 个界面 token 与 119 个编辑器 token，覆盖语法高亮、Diff 与终端 ANSI 配色。MIT 开源。配色思路借鉴了 JetBrains Rider Melon Dark，原始文件与署名保留在 `reference/` 与 [NOTICE](NOTICE)。安装与使用步骤见上文英文部分。
+
+[返回顶部](#nannan-vanilla-dark)
